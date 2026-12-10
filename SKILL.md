@@ -7,6 +7,8 @@ description: Run plain-language tests written in .ndt files and report results i
 
 Unit tests expect exact output. These tests state expectations in plain language, and you judge whether each one holds, based on evidence.
 
+The user is the source of truth, as in TDD. A `.ndt` file is how the user and an agent check that they understand the same thing: the agent's guess of the user's intent becomes plain lines that both can read, correct and approve. The goal is shared understanding that is good enough and visible, not perfect. A disagreement shows up as one line to discuss. Judging stays anchored to the wording the user approved and to cited evidence, so a wrong verdict can be spotted.
+
 ## Test files (`<name>.ndt`)
 
 Plain text, written in English, indented with 4 spaces per level (no tabs). There is no depth limit: a file can be all indent 0, or go ten levels deep. For example `login_page.ndt`:
@@ -32,7 +34,7 @@ Plain text, written in English, indented with 4 spaces per level (no tabs). Ther
 
 ## Creating and editing tests
 
-Before writing or changing a `.ndt` file, read `references/ndt-format.md`. It covers the format in detail, how to word checks so they are verifiable, how to edit without breaking anything, and examples. Whoever writes or edits a `.ndt` file (an agent included) must hand it to the user to review and validate before it is treated as final or run.
+Before writing or changing a `.ndt` file, read `references/ndt-format.md`. It covers the format in detail, how to word checks so they are verifiable, how to edit without breaking anything, and examples. When an agent drafts a `.ndt` file, it writes what the user asked for and meant, not what the implementation currently does, and flags every line that is a guess about the user's intent so the user can confirm it. Whoever writes or edits a `.ndt` file (an agent included) must hand it to the user to review and validate before it is treated as final or run.
 
 ## Finding and reading tests
 
@@ -47,7 +49,7 @@ A run always covers a whole `.ndt` file; to test a part, it belongs in its own f
 3. Judge meaning, not exact wording, unless the check quotes an exact string.
 4. Evaluate conditions as you reach them, from evidence like any other check. In a chain of conditions at the same indentation, run only the branch of the first condition that holds; an `else` branch runs when none of the earlier ones held. The other branches are skipped. A condition is only context. To verify the condition itself, the test must contain it as a separate check.
 5. Only report what you observed. Reading source code is not the same as seeing a page behave; if that is all you could do, say so with `WARNING:`. A false success is worse than an honest error.
-6. Do not edit the `.ndt` file or fix the code while testing, unless asked. The result should describe the project as it is.
+6. Do not edit the `.ndt` file or fix the code while testing, unless asked. The result should describe the project as it is. When a check fails, report it and let the user decide what to do. Only the user changes the wording of a check; never reword one to make it pass.
 
 ## Result file (`<name>.<YYYY-MM-DD>.<HH>.<MM>.<SS>.ndtr`)
 
@@ -87,7 +89,7 @@ Put a prefix in front of every line that does not start with `#`. `#` lines get 
 | `SKIPPED:` | not tested because its branch did not run |
 
 - A line with children takes the most serious status among them, in the order `FAIL`, `ERROR`, `WARNING`, `SUCCESS`. `SKIPPED` children are ignored, and a line whose children are all `SKIPPED` is `SKIPPED`.
-- Follow every innermost `FAIL:`, `ERROR:` and `WARNING:` line with an `INFO:` line, one level deeper, giving the reason and, where possible, `file:line`. Add one after a `SUCCESS:` line when the evidence is useful.
+- Follow every innermost `SUCCESS:`, `FAIL:`, `ERROR:` and `WARNING:` line with an `INFO:` line, one level deeper, citing the evidence: what you observed and, where possible, `file:line`. This lets the user audit every verdict. An innermost `SKIPPED:` line needs none, because its condition's `INFO:` line explains it.
 - Under a condition, add an `INFO:` line saying whether it held and on what evidence. The children of a branch that did not run get `SKIPPED:`. If the condition cannot be determined (for example, no browser is available), say why in that `INFO:` line and give the children `ERROR:`.
 
 ```
@@ -102,16 +104,19 @@ META: totals: SUCCESS 3, FAIL 1, ERROR 0, WARNING 0, SKIPPED 1
 # Main Page Login Test
     FAIL: There should be
         SUCCESS: an input field for username
+            INFO: src/Login.tsx:12 renders an input named "username"
         FAIL: a login button
             INFO: src/Login.tsx:24 renders only a link, no button
     SUCCESS: password input field should
         SUCCESS: be of type "password" to hide the input
+            INFO: src/Login.tsx:18 sets type="password" on the password input
     # if the user is logged out
         INFO: the user was logged in, so this branch did not run
         SKIPPED: the page redirects to the login page
     # else
         INFO: no earlier condition held
         SUCCESS: the page shows the username
+            INFO: the page header read "Hello, sample-user" in the browser
 ```
 
 Finally, tell the user the count of each status and name the failures and errors.

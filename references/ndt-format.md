@@ -7,6 +7,7 @@ A good `.ndt` file lets someone else (a technical or non-technical human, or an 
 - **Depth sets the audience.** A line at indentation 0 must be understandable by non-technical readers. As indentation deepens, the wording can get more technical.
 - **A top-level line may have no children, but it must be verifiable.** If it is too broad ("the login page should work"), nobody can say what evidence would prove it. Split it into smaller checks, each on its own line.
 - **Each check is a claim someone can find evidence for.** Write what can be observed, not what is hoped for.
+- **The user is the source of truth.** A `.ndt` file is how the user and an agent check they understand the same thing, as in TDD. Write what the user meant, not what the implementation currently does.
 - **A human validates.** Anyone can write a `.ndt` file, but when an agent writes or edits one, the user reviews and validates it before it is final or run.
 
 ## File format
@@ -51,7 +52,7 @@ A condition is a context head that starts with `if`, `else if` or `else`. It is 
 
 ## Creating a file
 
-1. Find out what the user wants verified and against what (a page, an agent, the codebase). If that is unclear, ask a short question. Otherwise draft the file first and let the user correct it, instead of interviewing them before writing.
+1. Find out what the user wants verified and against what (a page, an agent, the codebase). If that is unclear, ask a short question. Otherwise draft the file first and let the user correct it, instead of interviewing them before writing. Base every line on what the user said they need. Flag each line that is a guess about their intent so they can confirm it, rather than presenting guesses as settled.
 2. Name the file after its subject (`login_page.ndt`), one subject per file, and put it with the other `.ndt` files (`list-tests.sh` shows where they are) or next to the thing it tests.
 3. Write the indent-0 lines first, in plain language anyone can understand. Then go deeper where technical detail is needed.
 4. Read every innermost line together with its parents. If it does not read as a full sentence or cannot stand alone, reword it.
@@ -92,6 +93,7 @@ Verifiable:
 
 - Change only what the user asked for. Read the file first and edit in place. Keep the wording, order, comments and indentation of every other line.
 - Do not add extra checks the user did not request. Offer them in one line instead.
+- When a check fails, only the user decides whether the code or the wording should change. Never reword a check to make it pass.
 - After an edit, earlier results are out of date. Compare the `source-sha256` in a result's metadata with the file's current hash, and re-run the tests to get a new result.
 - Re-read the edited file to confirm its structure still reads correctly, then give it to the user to validate.
 

@@ -1,10 +1,14 @@
 # non-deterministic-test
 
-AI agents don't write good unit tests. They write them the way they think the code should behave, not the way I need it to behave. So the tests end up passing by describing the implementation, and I still don't know if the thing does what I want. Writing the expectation in plain English, and having the agent check it against the real app, keeps the test on my side of the problem.
+I can't fully externalize what I mean to a coding agent, so it guesses my intent from what I said — and writes both the code and the tests from that guess. The tests then pass against the guess, not necessarily against what I needed. The problem isn't unit tests themselves; it's an unaligned agent authoring them, which is a repeated frustration with agent output generally, not only its tests.
+
+A `.ndt` file is a shared statement I can read and correct alongside the agent — like TDD, I'm the source of truth, we agree the expectation first, and a mismatch means revising the code or my wording. It won't reach 100% shared understanding, but it makes what we *do* share visible, line by line, and the agent's verdict has to show its evidence against that wording.
+
+This only partly touches the deeper frustration behind it: models are trained toward results verifiable right now, while scalability reveals itself over time, so there's no clean signal to get better at it. Non-deterministic tests don't directly fix that — it's an early experiment, and a promising step toward working on it.
 
 ## What it does
 
-Runs plain-language tests written in `.ndt` files. Instead of asserting exact output, each check states an expectation in English, and the agent judges whether it holds from evidence (a browser, code search, an agent's output). Results are written to a timestamped `.ndtr` file next to the test.
+Runs plain-language tests written in `.ndt` files. Instead of asserting exact output, each check states a user-approved expectation in English, and the agent judges whether it holds from evidence (a browser, code search, an agent's output), leaving `INFO:`/`WARNING:` reasons so the verdict can be audited. Results are written to a timestamped `.ndtr` file next to the test.
 
 ## Example
 
