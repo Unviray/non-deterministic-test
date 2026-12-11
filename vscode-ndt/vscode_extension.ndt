@@ -1,0 +1,20 @@
+# VS Code extension syntax highlighting
+    # highlight colors are judged by eye in the editor, or by the TextMate scopes in `syntaxes/` if no editor is available
+    Opening a file in VS Code with the `vscode-ndt` extension installed
+        a `.ndt` file
+            Mimic markdown syntax highlighting for `.ndt` files, since they are similar in structure
+            shows `#` lines in the comment color
+            shows plain check lines in the normal text color
+        a `.ndtr` file
+            Mimic markdown syntax highlighting for `.ndt` files, since they are similar in structure
+            shows `#` lines in the comment color
+            shows `META:` in the keyword color
+            shows the key after `META:` in the property color
+            shows these status prefixes in a different color from each other
+                `SUCCESS:` green
+                `FAIL:` red
+                `ERROR:` red bold
+                `WARNING:` yellow
+                `INFO:` blue
+                `SKIPPED:` gray
+            shows the status words in the `totals:` metadata in the same colors as the prefixes

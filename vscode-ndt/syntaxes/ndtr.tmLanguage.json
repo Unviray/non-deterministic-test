@@ -1,0 +1,129 @@
+{
+  "name": "NDTR",
+  "scopeName": "source.ndtr",
+  "patterns": [
+    {
+      "name": "comment.line.number-sign.ndt",
+      "begin": "^(\\s*#\\s*)(if|else\\s+if|else)\\b",
+      "beginCaptures": {
+        "1": {
+          "name": "punctuation.definition.comment.ndt"
+        },
+        "2": {
+          "name": "keyword.control.condition.ndt"
+        }
+      },
+      "end": "(?=$)",
+      "patterns": [
+        {
+          "name": "string.quoted.double.ndt",
+          "match": "\"([^\"\\\\]|\\\\.)*\""
+        },
+        {
+          "name": "markup.inline.raw.ndt",
+          "match": "`[^`]*`"
+        }
+      ]
+    },
+    {
+      "name": "comment.line.number-sign.ndt",
+      "begin": "^(\\s*)(#)",
+      "beginCaptures": {
+        "2": {
+          "name": "punctuation.definition.comment.ndt"
+        }
+      },
+      "end": "(?=$)",
+      "patterns": [
+        {
+          "name": "string.quoted.double.ndt",
+          "match": "\"([^\"\\\\]|\\\\.)*\""
+        },
+        {
+          "name": "markup.inline.raw.ndt",
+          "match": "`[^`]*`"
+        }
+      ]
+    },
+    {
+      "name": "meta.ndtr",
+      "begin": "^(META:)",
+      "beginCaptures": {
+        "1": {
+          "name": "keyword.other.meta.ndtr"
+        }
+      },
+      "end": "(?=$)",
+      "patterns": [
+        {
+          "name": "support.type.property-name.ndtr",
+          "match": "\\b[a-z][a-z0-9-]*\\b(?=\\s*:)"
+        },
+        {
+          "name": "markup.inserted.ndtr",
+          "match": "\\bSUCCESS\\b"
+        },
+        {
+          "name": "markup.deleted.ndtr",
+          "match": "\\bFAIL\\b"
+        },
+        {
+          "name": "keyword.control.ndtr",
+          "match": "\\bERROR\\b"
+        },
+        {
+          "name": "markup.changed.ndtr",
+          "match": "\\bWARNING\\b"
+        },
+        {
+          "name": "markup.quote.ndtr",
+          "match": "\\bINFO\\b"
+        },
+        {
+          "name": "comment.ndtr",
+          "match": "\\bSKIPPED\\b"
+        },
+        {
+          "name": "string.quoted.double.ndt",
+          "match": "\"([^\"\\\\]|\\\\.)*\""
+        },
+        {
+          "name": "markup.inline.raw.ndt",
+          "match": "`[^`]*`"
+        }
+      ]
+    },
+    {
+      "name": "markup.inserted.ndtr",
+      "match": "^\\s*SUCCESS\\b\\s*:"
+    },
+    {
+      "name": "markup.deleted.ndtr",
+      "match": "^\\s*FAIL\\b\\s*:"
+    },
+    {
+      "name": "keyword.control.ndtr",
+      "match": "^\\s*ERROR\\b\\s*:"
+    },
+    {
+      "name": "markup.changed.ndtr",
+      "match": "^\\s*WARNING\\b\\s*:"
+    },
+    {
+      "name": "markup.quote.ndtr",
+      "match": "^\\s*INFO\\b\\s*:"
+    },
+    {
+      "name": "comment.ndtr",
+      "match": "^\\s*SKIPPED\\b\\s*:"
+    },
+    {
+      "name": "string.quoted.double.ndt",
+      "match": "\"([^\"\\\\]|\\\\.)*\""
+    },
+    {
+      "name": "markup.inline.raw.ndt",
+      "match": "`[^`]*`"
+    }
+  ]
+}

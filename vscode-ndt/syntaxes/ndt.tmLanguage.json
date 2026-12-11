@@ -1,0 +1,57 @@
+{
+  "name": "NDT",
+  "scopeName": "source.ndt",
+  "patterns": [
+    {
+      "name": "comment.line.number-sign.ndt",
+      "begin": "^(\\s*#\\s*)(if|else\\s+if|else)\\b",
+      "beginCaptures": {
+        "1": {
+          "name": "punctuation.definition.comment.ndt"
+        },
+        "2": {
+          "name": "keyword.control.condition.ndt"
+        }
+      },
+      "end": "(?=$)",
+      "patterns": [
+        {
+          "name": "string.quoted.double.ndt",
+          "match": "\"([^\"\\\\]|\\\\.)*\""
+        },
+        {
+          "name": "markup.inline.raw.ndt",
+          "match": "`[^`]*`"
+        }
+      ]
+    },
+    {
+      "name": "comment.line.number-sign.ndt",
+      "begin": "^(\\s*)(#)",
+      "beginCaptures": {
+        "2": {
+          "name": "punctuation.definition.comment.ndt"
+        }
+      },
+      "end": "(?=$)",
+      "patterns": [
+        {
+          "name": "string.quoted.double.ndt",
+          "match": "\"([^\"\\\\]|\\\\.)*\""
+        },
+        {
+          "name": "markup.inline.raw.ndt",
+          "match": "`[^`]*`"
+        }
+      ]
+    },
+    {
+      "name": "string.quoted.double.ndt",
+      "match": "\"([^\"\\\\]|\\\\.)*\""
+    },
+    {
+      "name": "markup.inline.raw.ndt",
+      "match": "`[^`]*`"
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "name": "ndt-syntax",
+  "displayName": "NDT Syntax Highlighting",
+  "description": "Syntax highlighting for .ndt and .ndtr files.",
+  "version": "0.1.0",
+  "publisher": "ndt",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "ndt",
+        "aliases": [
+          "NDT",
+          "ndt"
+        ],
+        "extensions": [
+          ".ndt"
+        ]
+      },
+      {
+        "id": "ndtr",
+        "aliases": [
+          "NDTR",
+          "ndtr"
+        ],
+        "extensions": [
+          ".ndtr"
+        ]
+      }
+    ],
+    "configurationDefaults": {
+      "editor.tokenColorCustomizations": {
+        "textMateRules": [
+          {
+            "scope": "markup.inserted.ndtr",
+            "settings": {
+              "foreground": "#3fb950"
+            }
+          },
+          {
+            "scope": "markup.deleted.ndtr",
+            "settings": {
+              "foreground": "#f85149"
+            }
+          },
+          {
+            "scope": "keyword.control.ndtr",
+            "settings": {
+              "foreground": "#f85149",
+              "fontStyle": "bold"
+            }
+          },
+          {
+            "scope": "markup.changed.ndtr",
+            "settings": {
+              "foreground": "#d29922"
+            }
+          },
+          {
+            "scope": "markup.quote.ndtr",
+            "settings": {
+              "foreground": "#58a6ff"
+            }
+          },
+          {
+            "scope": "comment.ndtr",
+            "settings": {
+              "foreground": "#8b949e"
+            }
+          }
+        ]
+      }
+    },
+    "grammars": [
+      {
+        "language": "ndt",
+        "scopeName": "source.ndt",
+        "path": "./syntaxes/ndt.tmLanguage.json"
+      },
+      {
+        "language": "ndtr",
+        "scopeName": "source.ndtr",
+        "path": "./syntaxes/ndtr.tmLanguage.json"
+      }
+    ]
+  }
+}
